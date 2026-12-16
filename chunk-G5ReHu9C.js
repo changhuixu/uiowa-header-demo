@@ -1,0 +1,1 @@
+import{It as sc,Q as Yv,mt as ic,pt as iI}from"./main-KHCRADIP.js";var a=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=Yv({type:t,selectors:[[`app-current-offers`]],decls:2,vars:0,template:function(e,i){e&1&&(ic(0,`p`),iI(1,`current-offers works!`),sc())},encapsulation:2})};export{a as CurrentOffers};
