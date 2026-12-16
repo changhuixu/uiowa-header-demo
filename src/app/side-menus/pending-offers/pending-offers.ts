@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { throwError } from 'rxjs';
 import { ToastService } from '../../core';
 
@@ -7,7 +7,6 @@ import { ToastService } from '../../core';
   selector: 'app-pending-offers',
   imports: [],
   templateUrl: './pending-offers.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './pending-offers.css',
 })
 export class PendingOffers {

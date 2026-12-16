@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
   imports: [],
   templateUrl: './home.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './home.css',
 })
 export class Home implements OnInit {

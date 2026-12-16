@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -24,7 +23,6 @@ import { ToastService, ToastType } from '../services/toast.service';
   },
   template: `<div class="toast-body">{{ message() }}</div>`,
   styles: [],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiowaToast implements OnInit, OnDestroy {
   protected role = computed(() => (this.toastType() === 'error' ? 'alert' : 'polite'));
@@ -88,7 +86,6 @@ export class UiowaToast implements OnInit, OnDestroy {
     class: 'toast-container position-fixed top-0 end-0 p-3',
     style: 'z-index: 1200',
   },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppToasts {
   toastService = inject(ToastService);

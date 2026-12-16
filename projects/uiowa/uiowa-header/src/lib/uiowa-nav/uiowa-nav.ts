@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ClickOutside } from '../click-outside';
 import { ExternalLink, InternalRoute } from '../models';
@@ -17,7 +17,6 @@ import { NavService } from '../nav.service';
   host: {
     id: 'primary-navbar',
   },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiowaNav {
   externalLinks = input<ExternalLink[]>();

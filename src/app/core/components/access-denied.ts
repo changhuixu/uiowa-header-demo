@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   imports: [],
@@ -11,6 +11,5 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </div>
   `,
   styles: [],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccessDenied {}

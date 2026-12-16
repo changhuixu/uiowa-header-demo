@@ -1,8 +1,6 @@
-import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import {
   ActivatedRoute,
-  NavigationEnd,
   Router,
   RouterLink,
   RouterLinkActive,
@@ -16,7 +14,6 @@ import {
   NgbDropdownMenu,
   NgbDropdownToggle,
 } from '@ng-bootstrap/ng-bootstrap/dropdown';
-import { filter, map, Observable, startWith } from 'rxjs';
 import { childRoutes } from '../side-menus.routes';
 
 interface SideNavItem {
@@ -28,7 +25,6 @@ interface SideNavItem {
 @Component({
   selector: 'app-layout',
   imports: [
-    AsyncPipe,
     RouterLink,
     RouterLinkActive,
     FontAwesomeModule,
@@ -39,31 +35,22 @@ interface SideNavItem {
     NgbDropdownItem,
   ],
   templateUrl: './layout.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './layout.css',
 })
 export class Layout {
-  sideNavItems: SideNavItem[] = childRoutes
-    .filter((x) => x.data)
-    .map((x) => {
-      return {
-        icon: x.data!['icon'],
-        text: x.data!['text'],
-        path: x.path,
-      } as SideNavItem;
-    });
-  heading$: Observable<string>;
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
-  constructor(
-    activatedRoute: ActivatedRoute,
-    private router: Router,
-  ) {
-    const defaultText = activatedRoute.snapshot.firstChild!.data['text'];
-    this.heading$ = this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map(() => activatedRoute.snapshot.firstChild!),
-      map((c) => c.data['text']),
-      startWith(defaultText),
-    );
-  }
+  readonly sideNavItems: SideNavItem[] = childRoutes.flatMap((route) => {
+    const text = route.data?.['text'];
+    return typeof text === 'string' && typeof route.path === 'string'
+      ? [{ icon: route.data?.['icon'], text, path: route.path }]
+      : [];
+  });
+
+  readonly heading = computed(() => {
+    this.router.lastSuccessfulNavigation();
+    const text = this.activatedRoute.snapshot.firstChild?.data['text'];
+    return typeof text === 'string' ? text : null;
+  });
 }

@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'footer[uiowa-footer]',
   imports: [],
   templateUrl: './uiowa-footer.html',
   styleUrl: './uiowa-footer.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiowaFooter {
   year = new Date().getFullYear();

@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-calendar-icon',
   imports: [],
   templateUrl: './calendar-icon.html',
   styleUrl: './calendar-icon.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CalendarIcon {
   readonly date = input.required<Date>();

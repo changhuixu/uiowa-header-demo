@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { ClickOutside } from '../../click-outside';
 import { LoginService } from '../../login.service';
 import { HeaderUser } from '../../models';
@@ -8,7 +8,6 @@ import { HeaderUser } from '../../models';
   imports: [ClickOutside],
   templateUrl: './username-dropdown.html',
   styleUrl: './username-dropdown.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsernameDropdown {
   user = input<HeaderUser>();

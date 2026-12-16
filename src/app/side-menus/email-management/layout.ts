@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { InternalRoute } from '../../../../projects/uiowa/uiowa-header/src/public-api';
 import { childRoutes } from '../side-menus.routes';
@@ -21,7 +21,6 @@ import { childRoutes } from '../side-menus.routes';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
       :host {
