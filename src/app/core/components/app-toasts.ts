@@ -8,8 +8,8 @@ import {
   OnInit,
   output,
 } from '@angular/core';
-import { interval, Subscription } from 'rxjs';
-import { ToastService } from '../services/toast.service';
+import { Subscription, timer } from 'rxjs';
+import { ToastService, ToastType } from '../services/toast.service';
 
 @Component({
   selector: 'uiowa-toast',
@@ -19,8 +19,8 @@ import { ToastService } from '../services/toast.service';
     'aria-atomic': 'true',
     class: 'toast d-block fs-6',
     '[class]': 'cssClass()',
-    '(mouseenter)': 'ngOnDestroy()',
-    '(mouseleave)': 'ngOnInit()',
+    '(mouseenter)': 'stopTimer()',
+    '(mouseleave)': 'startTimer()',
   },
   template: `<div class="toast-body">{{ message() }}</div>`,
   styles: [],
@@ -44,22 +44,30 @@ export class UiowaToast implements OnInit, OnDestroy {
     }
   });
   readonly delay = input.required<number>();
-  readonly toastType = input.required<'primary' | 'success' | 'info' | 'warning' | 'error'>();
+  readonly toastType = input.required<ToastType>();
   readonly message = input.required<string>();
 
   hidden = output<boolean>();
   private _subscription?: Subscription;
 
   ngOnInit(): void {
-    this._subscription?.unsubscribe();
-    this._subscription = interval(1000).subscribe((n) => {
-      if (this.delay() <= n) {
-        this.hidden.emit(true);
-      }
+    this.startTimer();
+  }
+
+  ngOnDestroy(): void {
+    this.stopTimer();
+  }
+
+  protected startTimer(): void {
+    this.stopTimer();
+    this._subscription = timer(this.delay() * 1000).subscribe(() => {
+      this.hidden.emit(true);
     });
   }
-  ngOnDestroy(): void {
+
+  protected stopTimer(): void {
     this._subscription?.unsubscribe();
+    this._subscription = undefined;
   }
 }
 
@@ -67,13 +75,13 @@ export class UiowaToast implements OnInit, OnDestroy {
   selector: 'app-toasts',
   imports: [UiowaToast],
   template: `
-    @for(toast of toastService.toasts(); track $index){
-    <uiowa-toast
-      (hidden)="toastService.remove(toast)"
-      [delay]="toast.delay || 5"
-      [toastType]="toast.toastType"
-      [message]="toast.content"
-    />
+    @for (toast of toastService.toasts(); track toast) {
+      <uiowa-toast
+        (hidden)="toastService.remove(toast)"
+        [delay]="toast.delay"
+        [toastType]="toast.toastType"
+        [message]="toast.content"
+      />
     }
   `,
   host: {

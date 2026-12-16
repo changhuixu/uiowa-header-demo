@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { throwError } from 'rxjs';
 import { ToastService } from '../../core';
 
@@ -7,6 +7,7 @@ import { ToastService } from '../../core';
   selector: 'app-pending-offers',
   imports: [],
   templateUrl: './pending-offers.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './pending-offers.css',
 })
 export class PendingOffers {
@@ -36,7 +37,7 @@ export class PendingOffers {
           error: 'Simulated API error response',
           status: 400,
           statusText: 'Bad Request',
-        })
+        }),
     ).subscribe({
       next: (_) => {
         this.toastr.success('API call successful!');

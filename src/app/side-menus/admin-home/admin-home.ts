@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { faFire, faFrown, faHandPaper, faHourglassStart } from '@fortawesome/free-solid-svg-icons';
 import { Chart, ChartEvent } from 'chart.js/auto';
 import { DataTile } from './data-tile/data-tile';
@@ -7,6 +7,7 @@ import { DataTile } from './data-tile/data-tile';
   selector: 'app-admin-home',
   imports: [DataTile],
   templateUrl: './admin-home.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './admin-home.css',
 })
 export class AdminHome implements OnInit {

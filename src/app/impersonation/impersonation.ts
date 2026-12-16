@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { UserService } from '../core/services/user.service';
 
 @Component({
   selector: 'app-impersonation',
   imports: [],
   templateUrl: './impersonation.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './impersonation.css',
 })
 export class Impersonation {

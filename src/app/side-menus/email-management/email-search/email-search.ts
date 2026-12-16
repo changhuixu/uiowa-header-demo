@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-email-search',
   imports: [FormsModule],
   templateUrl: './email-search.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './email-search.css',
 })
 export class EmailSearch {

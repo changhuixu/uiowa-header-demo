@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 interface Car {
   make: string;
@@ -10,6 +10,7 @@ interface Car {
   selector: 'app-card-list',
   imports: [],
   templateUrl: './card-list.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './card-list.css',
 })
 export class CardList {

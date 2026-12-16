@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {
   BannerLinks,
@@ -15,6 +15,7 @@ import { UserService } from './core/services/user.service';
   selector: 'app-root',
   imports: [RouterOutlet, UiowaHeader, UiowaNav, UiowaFooter, AppToasts],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.css',
 })
 export class App {
@@ -23,7 +24,7 @@ export class App {
 
   bannerLinks = new BannerLinks(
     new ExternalLink('Employee Self Service', 'https://hris.uiowa.edu/portal18'),
-    new ExternalLink('Test', 'https://www.uiowa.edu')
+    new ExternalLink('Test', 'https://www.uiowa.edu'),
   );
   externalLinks = [
     new ExternalLink('Employee Self Service', 'https://hris.uiowa.edu/portal18'),

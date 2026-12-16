@@ -1,56 +1,58 @@
 import { Injectable, signal } from '@angular/core';
 
+export type ToastType = 'primary' | 'success' | 'info' | 'warning' | 'error';
+
 export interface Toast {
-  content: string;
-  toastType: 'primary' | 'success' | 'info' | 'warning' | 'error';
-  delay?: number;
+  readonly content: string;
+  readonly toastType: ToastType;
+  readonly delay: number;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
-  private _toasts = signal<Toast[]>([]);
-  toasts = this._toasts.asReadonly();
+  private readonly _toasts = signal<readonly Toast[]>([]);
+  readonly toasts = this._toasts.asReadonly();
 
   show(
     message: string,
-    toastType: 'primary' | 'success' | 'info' | 'warning' | 'error',
-    delay = 5
-  ) {
+    toastType: ToastType,
+    delay = 5,
+  ): void {
     this._toasts.update((toasts) => [
       ...toasts,
       {
-        toastType: toastType,
-        delay: delay,
+        toastType,
+        delay,
         content: message,
       },
     ]);
   }
 
-  remove(toast: Toast) {
+  remove(toast: Toast): void {
     this._toasts.update((toasts) => toasts.filter((t) => t !== toast));
   }
 
-  primary(message: string, delay = 5) {
+  primary(message: string, delay = 5): void {
     this.show(message, 'primary', delay);
   }
 
-  success(message: string, delay = 5) {
+  success(message: string, delay = 5): void {
     this.show(message, 'success', delay);
   }
 
-  info(message: string, delay = 5) {
+  info(message: string, delay = 5): void {
     this.show(message, 'info', delay);
   }
 
-  warning(message: string, delay = 5) {
+  warning(message: string, delay = 5): void {
     this.show(message, 'warning', delay);
   }
 
-  error(message: string, delay = 5) {
+  error(message: string, delay = 5): void {
     this.show(message, 'error', delay);
   }
 
-  clear() {
+  clear(): void {
     this._toasts.set([]);
   }
 }

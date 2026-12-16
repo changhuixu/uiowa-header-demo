@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { EmailManagement } from './email-management';
 import { EmailSearch } from './email-search/email-search';
 import { FailedEmails } from './failed-emails/failed-emails';
+import { Layout } from './layout';
 import { PendingEmails } from './pending-emails/pending-emails';
 
 export const childRoutes: Routes = [
@@ -25,7 +25,7 @@ export const childRoutes: Routes = [
 export const EmailManagementRoutes: Routes = [
   {
     path: '',
-    component: EmailManagement,
+    component: Layout,
     children: [
       {
         path: '',

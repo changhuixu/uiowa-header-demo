@@ -1,6 +1,9 @@
 {
   "name": "@uiowa/uiowa-header",
   "version": "21.1.0",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "author": "Changhui Xu <changhui-xu@uiowa.edu>",
   "description": "An Angular library for uiowa website header, including an IOWA branding bar and a website nav bar.",
   "keywords": [
@@ -18,9 +21,6 @@
   "peerDependencies": {
     "@angular/common": ">=21.0.0",
     "@angular/core": ">=21.0.0"
-  },
-  "dependencies": {
-    "tslib": "^2.3.0"
   },
   "sideEffects": false
 }

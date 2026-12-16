@@ -97,20 +97,24 @@
     "@uiowa/uiowa-header": {
       "projectType": "library",
       "root": "projects/uiowa/uiowa-header",
-      "sourceRoot": "projects/uiowa/uiowa-header/src",
+      "sourceRoot": "projects/uiowa/uiowa-header",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "configurations": {
             "production": {
               "tsConfig": "projects/uiowa/uiowa-header/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/uiowa/uiowa-header/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "production",
+          "options": {
+            "tsConfig": "projects/uiowa/uiowa-header/tsconfig.lib.json",
+            "outputPath": "dist/uiowa/uiowa-header"
+          }
         }
       }
     }

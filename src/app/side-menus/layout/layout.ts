@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   ActivatedRoute,
   NavigationEnd,
@@ -39,6 +39,7 @@ interface SideNavItem {
     NgbDropdownItem,
   ],
   templateUrl: './layout.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './layout.css',
 })
 export class Layout {
@@ -53,13 +54,16 @@ export class Layout {
     });
   heading$: Observable<string>;
 
-  constructor(activatedRoute: ActivatedRoute, private router: Router) {
+  constructor(
+    activatedRoute: ActivatedRoute,
+    private router: Router,
+  ) {
     const defaultText = activatedRoute.snapshot.firstChild!.data['text'];
     this.heading$ = this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       map(() => activatedRoute.snapshot.firstChild!),
       map((c) => c.data['text']),
-      startWith(defaultText)
+      startWith(defaultText),
     );
   }
 }

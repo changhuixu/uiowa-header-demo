@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CalendarIcon } from './calendar-icon/calendar-icon';
 
 @Component({
   selector: 'app-university-holidays',
   imports: [CalendarIcon],
   templateUrl: './university-holidays.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './university-holidays.css',
 })
 export class UniversityHolidays {

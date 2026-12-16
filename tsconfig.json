@@ -4,9 +4,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "@uiowa/uiowa-header": [
-        "./dist/uiowa/uiowa-header"
-      ]
+      "@uiowa/uiowa-header": ["./dist/uiowa/uiowa-header"]
     },
     "strict": true,
     "noImplicitOverride": true,
@@ -33,9 +31,6 @@
     },
     {
       "path": "./projects/uiowa/uiowa-header/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/uiowa/uiowa-header/tsconfig.spec.json"
     }
   ]
 }
