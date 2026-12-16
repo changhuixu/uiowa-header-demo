@@ -13,6 +13,6 @@ export class UiowaFooter {
   emailAddress = input<string>('changhui-xu@uiowa.edu');
   emailSubject = input<string>('Questions about the uiowa-header');
   emailHref = computed<string>(
-    () => `mailto:${this.emailAddress()}?subject=${this.emailSubject().replace(' ', '%20')}`
+    () => `mailto:${this.emailAddress()}?subject=${encodeURIComponent(this.emailSubject())}`,
   );
 }

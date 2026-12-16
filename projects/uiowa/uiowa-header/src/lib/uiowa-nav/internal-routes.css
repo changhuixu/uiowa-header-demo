@@ -12,7 +12,8 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.125);
 }
 
-.iowa-internal-routes a {
+.iowa-internal-routes a,
+.iowa-internal-routes .iowa-menu-toggle {
   position: relative;
   display: inline-block;
   white-space: nowrap;
@@ -21,9 +22,14 @@
   color: #151515;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
-
-.iowa-internal-routes li a {
+.iowa-internal-routes li a,
+.iowa-internal-routes li .iowa-menu-toggle {
   width: 100%;
   padding: 0.75rem;
 }
@@ -46,7 +52,9 @@
 }
 
 .iowa-internal-routes li a:focus,
-.iowa-internal-routes li a:hover {
+.iowa-internal-routes li a:hover,
+.iowa-internal-routes li .iowa-menu-toggle:focus,
+.iowa-internal-routes li .iowa-menu-toggle:hover {
   text-decoration: none;
 }
 
@@ -59,14 +67,16 @@
     border-bottom: none;
   }
 
-  .iowa-internal-routes li a {
+  .iowa-internal-routes li a,
+  .iowa-internal-routes li .iowa-menu-toggle {
     position: relative;
     width: auto;
     font-size: 1.125rem;
     font-weight: 500;
     padding: 1rem;
   }
-  .iowa-internal-routes li a:after {
+  .iowa-internal-routes li a:after,
+  .iowa-internal-routes li .iowa-menu-toggle:after {
     content: '';
     position: absolute;
     left: 50%;
@@ -80,7 +90,9 @@
   }
 
   .iowa-internal-routes li a:hover::after,
-  .iowa-internal-routes li a:focus::after {
+  .iowa-internal-routes li a:focus::after,
+  .iowa-internal-routes li .iowa-menu-toggle:hover::after,
+  .iowa-internal-routes li .iowa-menu-toggle:focus::after {
     transform: translate(-50%, 0) scaleX(1);
   }
 

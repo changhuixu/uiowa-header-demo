@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ClickOutside } from '../click-outside';
 import { ExternalLink, InternalRoute } from '../models';
@@ -19,27 +19,26 @@ import { NavService } from '../nav.service';
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UiowaNav implements OnInit {
+export class UiowaNav {
   externalLinks = input<ExternalLink[]>();
   internalRoutes = input<InternalRoute[]>();
-  showMenuDropdown: boolean[] = [];
+  private readonly openMenu = signal<InternalRoute | null>(null);
 
   navService = inject(NavService);
 
-  ngOnInit(): void {
-    this.showMenuDropdown = this.internalRoutes()?.map((_) => false) ?? [];
+  isMenuOpen(item: InternalRoute): boolean {
+    return this.openMenu() === item;
   }
 
-  toggleMenuCollapse(i: number) {
-    this.showMenuDropdown[i] = !this.showMenuDropdown[i];
-    this.showMenuDropdown.forEach((x, index) => {
-      if (x && index !== i) {
-        this.showMenuDropdown[index] = false;
-      }
+  toggleMenuCollapse(item: InternalRoute): void {
+    this.openMenu.update((openMenu) => {
+      return openMenu === item ? null : item;
     });
   }
 
-  collapseMenu(i: number) {
-    this.showMenuDropdown[i] = false;
+  collapseMenu(item: InternalRoute): void {
+    if (this.isMenuOpen(item)) {
+      this.openMenu.set(null);
+    }
   }
 }

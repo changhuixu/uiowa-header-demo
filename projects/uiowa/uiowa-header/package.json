@@ -1,6 +1,6 @@
 {
   "name": "@uiowa/uiowa-header",
-  "version": "21.1.0",
+  "version": "22.0.0",
   "exports": {
     ".": "./src/public-api.ts"
   },
@@ -19,8 +19,9 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@angular/common": ">=21.0.0",
-    "@angular/core": ">=21.0.0"
+    "@angular/common": ">=22.0.0",
+    "@angular/core": ">=22.0.0",
+    "@angular/router": ">=22.0.0"
   },
   "sideEffects": false
 }

@@ -10,6 +10,8 @@ You might also want to check out libraries [@uiowa/universal-workflow](https://g
 
 ## [Demo](https://changhuixu.github.io/uiowa-header-demo/)
 
+**v22** Dependencies: Angular >=22. Standalone component style.
+
 **v21** Dependencies: Angular >=21. Standalone component style.
 
 **v19** Dependencies: Angular >=19
