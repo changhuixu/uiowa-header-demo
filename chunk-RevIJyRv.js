@@ -1,0 +1,1 @@
+import{I as Qv,St as rc,mt as nc,pt as nI}from"./main-RY73SOJM.js";var o=class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=Qv({type:t,selectors:[[`app-current-offers`]],decls:2,vars:0,template:function(e,i){e&1&&(nc(0,`p`),nI(1,`current-offers works!`),rc())},encapsulation:2})};export{o as CurrentOffers};
