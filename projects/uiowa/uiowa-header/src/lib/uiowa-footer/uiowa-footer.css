@@ -15,6 +15,14 @@
   align-items: center;
   white-space: nowrap;
 }
+.copyright .email-icon {
+  height: 0.8rem;
+  width: 1rem;
+  margin-top: 2px;
+}
+.copyright .email-label {
+  margin: 0 0.25rem;
+}
 .copyright .me-2 {
   margin-right: 0.5rem !important;
 }
