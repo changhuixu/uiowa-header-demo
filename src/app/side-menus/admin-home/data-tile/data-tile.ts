@@ -4,8 +4,8 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 @Component({
-  selector: 'app-data-tile',
   imports: [FontAwesomeModule, RouterLink],
+  selector: 'app-data-tile',
   templateUrl: './data-tile.html',
   styleUrl: './data-tile.css',
 })

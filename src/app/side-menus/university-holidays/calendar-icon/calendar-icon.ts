@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
 @Component({
-  selector: 'app-calendar-icon',
   imports: [],
+  selector: 'app-calendar-icon',
   templateUrl: './calendar-icon.html',
   styleUrl: './calendar-icon.css',
 })

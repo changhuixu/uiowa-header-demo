@@ -5,8 +5,8 @@ import { ExternalLink, InternalRoute } from '../models';
 import { NavService } from '../nav.service';
 
 @Component({
-  selector: 'nav[uiowa-nav]',
   imports: [RouterLink, RouterLinkActive, ClickOutside],
+  selector: 'nav[uiowa-nav]',
   templateUrl: './uiowa-nav.html',
   styleUrls: [
     './uiowa-nav.css',

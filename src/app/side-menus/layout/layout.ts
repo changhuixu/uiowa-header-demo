@@ -23,7 +23,6 @@ interface SideNavItem {
 }
 
 @Component({
-  selector: 'app-layout',
   imports: [
     RouterLink,
     RouterLinkActive,
@@ -34,6 +33,7 @@ interface SideNavItem {
     NgbDropdownMenu,
     NgbDropdownItem,
   ],
+  selector: 'app-layout',
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })

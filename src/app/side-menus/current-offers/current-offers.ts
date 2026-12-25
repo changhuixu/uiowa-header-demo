@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-current-offers',
   imports: [],
+  selector: 'app-current-offers',
   templateUrl: './current-offers.html',
   styleUrl: './current-offers.css',
 })

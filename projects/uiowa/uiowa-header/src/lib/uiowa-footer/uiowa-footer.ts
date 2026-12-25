@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 
 @Component({
-  selector: 'footer[uiowa-footer]',
   imports: [],
+  selector: 'footer[uiowa-footer]',
   templateUrl: './uiowa-footer.html',
   styleUrl: './uiowa-footer.css',
 })

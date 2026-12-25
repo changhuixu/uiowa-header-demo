@@ -7,8 +7,8 @@ interface Car {
 }
 
 @Component({
-  selector: 'app-card-list',
   imports: [],
+  selector: 'app-card-list',
   templateUrl: './card-list.html',
   styleUrl: './card-list.css',
 })

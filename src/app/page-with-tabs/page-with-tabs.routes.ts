@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { CardList } from './card-list/card-list';
-import { Home } from './home';
+import { Layout } from './layout';
 import { Tree } from './tree/tree';
 
 export const childRoutes: Routes = [
@@ -20,7 +20,7 @@ export const childRoutes: Routes = [
 export const PageWithTabsRoutes: Routes = [
   {
     path: '',
-    component: Home,
+    component: Layout,
     children: [
       {
         path: '',

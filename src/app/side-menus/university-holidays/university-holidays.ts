@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { CalendarIcon } from './calendar-icon/calendar-icon';
 
 @Component({
-  selector: 'app-university-holidays',
   imports: [CalendarIcon],
+  selector: 'app-university-holidays',
   templateUrl: './university-holidays.html',
   styleUrl: './university-holidays.css',
 })

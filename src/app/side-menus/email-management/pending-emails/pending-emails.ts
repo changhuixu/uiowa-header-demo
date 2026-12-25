@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-pending-emails',
   imports: [],
+  selector: 'app-pending-emails',
   templateUrl: './pending-emails.html',
   styleUrl: './pending-emails.css',
 })

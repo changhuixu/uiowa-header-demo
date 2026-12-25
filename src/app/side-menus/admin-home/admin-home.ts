@@ -4,8 +4,8 @@ import { Chart, ChartEvent } from 'chart.js/auto';
 import { DataTile } from './data-tile/data-tile';
 
 @Component({
-  selector: 'app-admin-home',
   imports: [DataTile],
+  selector: 'app-admin-home',
   templateUrl: './admin-home.html',
   styleUrl: './admin-home.css',
 })

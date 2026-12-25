@@ -6,8 +6,8 @@ import { NavService } from '../nav.service';
 import { UsernameDropdown } from './username-dropdown/username-dropdown';
 
 @Component({
-  selector: 'header[uiowa-header]',
   imports: [UsernameDropdown, RouterLink],
+  selector: 'header[uiowa-header]',
   templateUrl: './uiowa-header.html',
   styleUrls: ['./uiowa-header.css', './logo.css', './site-name.css', './banner-links.css'],
 })

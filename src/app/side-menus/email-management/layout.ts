@@ -4,8 +4,8 @@ import { InternalRoute } from '../../../../projects/uiowa/uiowa-header/src/publi
 import { childRoutes } from '../side-menus.routes';
 
 @Component({
-  selector: 'app-email-management-home',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  selector: 'app-email-management-home',
   template: `
     <div class="w-100 h-100 d-flex flex-column">
       <nav class="nav nav-tabs flex-column flex-sm-row flex-shrink-0 mb-2">
@@ -17,7 +17,7 @@ import { childRoutes } from '../side-menus.routes';
       </nav>
 
       <div class="d-flex flex-column flex-fill px-1 overflow-auto">
-        <router-outlet></router-outlet>
+        <router-outlet />
       </div>
     </div>
   `,

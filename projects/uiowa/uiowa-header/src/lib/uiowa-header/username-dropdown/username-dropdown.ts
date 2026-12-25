@@ -4,8 +4,8 @@ import { LoginService } from '../../login.service';
 import { HeaderUser } from '../../models';
 
 @Component({
-  selector: 'uiowa-username-dropdown',
   imports: [ClickOutside],
+  selector: 'uiowa-username-dropdown',
   templateUrl: './username-dropdown.html',
   styleUrl: './username-dropdown.css',
 })

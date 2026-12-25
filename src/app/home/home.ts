@@ -2,8 +2,8 @@ import { Component, inject, OnInit } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-home',
   imports: [],
+  selector: 'app-home',
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

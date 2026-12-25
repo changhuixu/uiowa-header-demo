@@ -12,6 +12,8 @@ import { ToastService, ToastType } from '../services/toast.service';
 
 @Component({
   selector: 'uiowa-toast',
+  template: `<div class="toast-body">{{ message() }}</div>`,
+  styles: [],
   host: {
     '[attr.role]': 'role()',
     '[attr.aria-live]': 'ariaLive()',
@@ -21,8 +23,6 @@ import { ToastService, ToastType } from '../services/toast.service';
     '(mouseenter)': 'stopTimer()',
     '(mouseleave)': 'startTimer()',
   },
-  template: `<div class="toast-body">{{ message() }}</div>`,
-  styles: [],
 })
 export class UiowaToast implements OnInit, OnDestroy {
   protected role = computed(() => (this.toastType() === 'error' ? 'alert' : 'polite'));
@@ -70,8 +70,8 @@ export class UiowaToast implements OnInit, OnDestroy {
 }
 
 @Component({
-  selector: 'app-toasts',
   imports: [UiowaToast],
+  selector: 'app-toasts',
   template: `
     @for (toast of toastService.toasts(); track toast) {
       <uiowa-toast

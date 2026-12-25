@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-failed-emails',
   imports: [],
+  selector: 'app-failed-emails',
   templateUrl: './failed-emails.html',
   styleUrl: './failed-emails.css',
 })

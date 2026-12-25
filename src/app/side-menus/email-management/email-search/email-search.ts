@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-email-search',
   imports: [FormsModule],
+  selector: 'app-email-search',
   templateUrl: './email-search.html',
   styleUrl: './email-search.css',
 })

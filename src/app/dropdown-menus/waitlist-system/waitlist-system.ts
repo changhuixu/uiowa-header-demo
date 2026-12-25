@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-waitlist-system',
   imports: [],
+  selector: 'app-waitlist-system',
   templateUrl: './waitlist-system.html',
   styleUrl: './waitlist-system.css',
 })

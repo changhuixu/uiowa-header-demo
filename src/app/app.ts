@@ -12,8 +12,8 @@ import { AppToasts } from './core/components/app-toasts';
 import { UserService } from './core/services/user.service';
 
 @Component({
-  selector: 'app-root',
   imports: [RouterOutlet, UiowaHeader, UiowaNav, UiowaFooter, AppToasts],
+  selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

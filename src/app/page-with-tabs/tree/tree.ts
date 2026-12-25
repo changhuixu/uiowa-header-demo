@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-tree',
   imports: [],
+  selector: 'app-tree',
   templateUrl: './tree.html',
   styleUrl: './tree.css',
 })

@@ -16,19 +16,15 @@ import { childRoutes } from './page-with-tabs.routes';
       </nav>
 
       <div class="d-flex flex-column flex-fill px-1 overflow-auto">
-        <router-outlet></router-outlet>
+        <router-outlet />
       </div>
     </div>
   `,
-  styles: [
-    `
-      :host {
-        height: 100%;
-      }
-    `,
-  ],
+  host: {
+    class: 'h-100',
+  },
 })
-export class Home {
+export class Layout {
   readonly navItems = childRoutes.flatMap((x) => {
     const title = x.data?.['title'];
     return typeof title === 'string' ? [new InternalRoute(title, x.path)] : [];
